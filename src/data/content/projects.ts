@@ -40,6 +40,20 @@ export interface ProjectItem {
 
 export const projects: ProjectItem[] = [
 	{
+		title: 'Codebase Dungeon',
+		kind: '3D · Three.js game',
+		status: 'In development',
+		summary: 'Playable 3D dungeon crawler generated from any GitHub repo.',
+		stack: ['Three.js', 'TypeScript', 'React', 'Vite', 'GitHub API'],
+		highlights: [
+			'Turns real repository trees into deterministic SHA-seeded 3D dungeons',
+			'1-click famous-repo presets plus a bundled offline demo',
+			'Shareable run cards and beat-my-time challenge URLs',
+		],
+		accent: '#f97316',
+		platform: 'web',
+	},
+	{
 		title: 'Roast & Rules',
 		kind: 'AI · Cursor rules',
 		status: 'Shipped',
