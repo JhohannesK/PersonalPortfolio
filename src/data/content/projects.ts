@@ -1,3 +1,4 @@
+import codebaseDungeonPreview from '../../assets/images/projects/codebase-dungeon@2x.webp';
 import hamiPreview from '../../assets/images/projects/hami-phone.webp';
 import hakaloPreview from '../../assets/images/projects/hakalo@2x.webp';
 import kulipaPreview from '../../assets/images/projects/kulipa@2x.webp';
@@ -39,6 +40,25 @@ export interface ProjectItem {
 }
 
 export const projects: ProjectItem[] = [
+	{
+		title: 'Codebase Dungeon',
+		kind: '3D · Three.js game',
+		status: 'In development',
+		summary: 'Playable 3D dungeon crawler generated from any GitHub repo.',
+		stack: ['Three.js', 'TypeScript', 'React', 'Vite', 'GitHub API'],
+		highlights: [
+			'Turns real repository trees into deterministic SHA-seeded 3D dungeons',
+			'1-click famous-repo presets plus a bundled offline demo',
+			'Shareable run cards and beat-my-time challenge URLs',
+		],
+		accent: '#f97316',
+		platform: 'web',
+		preview: {
+			src: codebaseDungeonPreview,
+			alt: 'Codebase Dungeon — the README.md room with the player, loot, and green portal rings.',
+			kind: 'browser',
+		},
+	},
 	{
 		title: 'Roast & Rules',
 		kind: 'AI · Cursor rules',
