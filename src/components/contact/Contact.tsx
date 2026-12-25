@@ -5,7 +5,7 @@ import GhanaTimeZone from './GhanaTimeZone';
 
 const links = [
 	{
-		href: 'https://www.twitter.com/_jhohannes',
+		href: 'https://www.twitter.com/jhohannes',
 		label: 'Twitter / X',
 		hint: 'Updates & threads',
 		icon: FaTwitter,
