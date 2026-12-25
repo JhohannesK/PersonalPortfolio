@@ -9,7 +9,7 @@ export const ABOUT_PROOF = [
 		stat: '5,000+',
 		label: 'staff',
 		detail:
-			'Built and maintain an ASP.NET Core, Postgres, and React ticketing platform for a major telecom enterprise via Adaptive Computing, including Entra ID integration.',
+			'Built and maintain an ASP.NET Core, Postgres, and React ticketing platform for a major telecom enterprise via Adaptive Computer Solutions, including Entra ID integration.',
 	},
 	{
 		stat: '1,000+',
@@ -44,7 +44,7 @@ export const ABOUT_AVAILABILITY =
 
 export const ACS_CASE = {
 	kicker: 'Enterprise experience',
-	title: 'Adaptive Computing (ACS)',
+	title: 'Adaptive Computer Solutions (ACS)',
 	kind: 'Production work. No public repository.',
 	problem: {
 		label: 'Problem',
