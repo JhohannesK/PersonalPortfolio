@@ -95,8 +95,10 @@ const Hero = () => {
 			id="hero"
 			className="hero-section flex flex-col items-center px-5 pt-16 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-10 md:flex-row md:items-center md:justify-center md:gap-x-40 md:px-12 md:pt-[16rem] md:pb-[16rem]"
 		>
+			<div className="hero-wash" aria-hidden />
 			<HeroPortrait ready={ready} />
 			<div className="hero-copy flex flex-col items-center justify-center gap-y-3 pt-8 text-center sm:pt-5">
+				<div className="hero-copy-scrim" aria-hidden />
 				<motion.p
 					className="hero-greeting"
 					initial={reduce ? false : { opacity: 0, y: 18 }}

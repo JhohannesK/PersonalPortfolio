@@ -14,9 +14,8 @@ function App() {
 	return (
 		<AppProvider>
 			<PageIntro>
-				<div className="app-shell relative w-full bg-[url('./assets/images/blur-stain.jpg')] bg-contain bg-no-repeat bg-top font-sans antialiased">
+				<div className="app-shell relative w-full font-sans antialiased">
 					<ScrollProgress />
-					<div className="app-shell-scrim pointer-events-none absolute inset-0" aria-hidden />
 					<div className="relative z-10 mx-auto 2xl:max-w-7xl">
 						<Header />
 						<Hero />

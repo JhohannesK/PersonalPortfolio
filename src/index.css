@@ -15,8 +15,8 @@
 html.dark {
 	color-scheme: dark;
 
-	--bg: oklch(0.141 0.005 285.8);
-	--bg-elevated: oklch(0.21 0.006 285.9);
+	--bg: #0b0b0d;
+	--bg-elevated: #111113;
 	--bg-soft: oklch(0.274 0.006 286);
 	--fg: oklch(0.985 0 0);
 	--fg-secondary: oklch(0.92 0.004 286.3);
@@ -52,6 +52,7 @@ html.dark {
 	--hero-cta-bg-hover: oklch(0.93 0.16 95);
 	--about-ink: oklch(0.985 0 0);
 	--about-muted: oklch(0.82 0.01 286);
+	--about-accent: #facc15;
 	--ring: oklch(0.56 0.021 213.5);
 	--shimmer-a: oklch(0.985 0 0);
 	--shimmer-b: oklch(0.92 0.004 286.3);
@@ -128,6 +129,7 @@ html.light {
 	--hero-cta-bg-hover: oklch(0.28 0.012 286);
 	--about-ink: #111827;
 	--about-muted: oklch(0.34 0.015 286);
+	--about-accent: #a16207;
 	--ring: oklch(0.723 0.014 214.4);
 	--shimmer-a: oklch(0.145 0 0);
 	--shimmer-b: oklch(0.37 0.014 285.8);
@@ -225,12 +227,52 @@ body {
 	padding-bottom: calc(72px + env(safe-area-inset-bottom) + 32px);
 }
 
-.app-shell-scrim {
-	background: linear-gradient(
-		180deg,
-		color-mix(in oklch, var(--bg) 18%, transparent) 0%,
-		color-mix(in oklch, var(--bg) 52%, transparent) 34%,
-		var(--bg) 68%
+.hero-wash {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image: url('./assets/images/blur-stain.jpg');
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center top;
+	opacity: 0.16;
+	filter: blur(2px) saturate(0.85);
+	mix-blend-mode: multiply;
+	-webkit-mask-image: radial-gradient(
+		ellipse 70% 65% at 50% 50%,
+		black 35%,
+		transparent 85%
+	);
+	mask-image: radial-gradient(
+		ellipse 70% 65% at 50% 50%,
+		black 35%,
+		transparent 85%
+	);
+}
+
+html.dark .hero-wash {
+	filter: invert(1) hue-rotate(180deg) blur(4px) saturate(0.75);
+	mix-blend-mode: screen;
+}
+
+.hero-copy-scrim {
+	position: absolute;
+	inset: -18% -22%;
+	z-index: 0;
+	pointer-events: none;
+	background: radial-gradient(
+		ellipse at 65% 50%,
+		rgba(255, 255, 255, 0.85) 0%,
+		rgba(255, 255, 255, 0) 68%
+	);
+}
+
+html.dark .hero-copy-scrim {
+	background: radial-gradient(
+		ellipse at 65% 50%,
+		rgba(11, 11, 13, 0.78) 0%,
+		rgba(11, 11, 13, 0) 68%
 	);
 }
 
@@ -462,6 +504,22 @@ body {
 }
 
 /* Hero greeting rotator */
+.hero-section {
+	position: relative;
+	isolation: isolate;
+}
+
+.hero-portrait,
+.hero-copy {
+	position: relative;
+	z-index: 1;
+}
+
+.hero-copy > *:not(.hero-copy-scrim) {
+	position: relative;
+	z-index: 1;
+}
+
 .hero-greeting {
 	position: relative;
 	font-size: 0.9375rem;
@@ -530,6 +588,13 @@ body {
 	letter-spacing: 0.01em;
 	text-transform: capitalize;
 	color: var(--hero-tagline);
+}
+
+@media (min-width: 768px) {
+	.hero-tagline {
+		max-width: 46ch;
+		white-space: nowrap;
+	}
 }
 
 @media (min-width: 390px) {
@@ -1557,28 +1622,13 @@ html.light .project-seg-button[aria-pressed='true']:hover {
 	color: var(--about-ink);
 }
 
-.about-lead-accent {
-	position: relative;
+.about-lead-word {
 	display: inline;
-	color: var(--accent);
+	will-change: opacity;
 }
 
-.about-lead-accent-text {
-	position: relative;
-	z-index: 1;
-}
-
-.about-lead-sweep {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0.08em;
-	z-index: 0;
-	height: 0.32em;
-	background: color-mix(in oklch, var(--accent) 42%, transparent);
-	transform-origin: left center;
-	pointer-events: none;
-	border-radius: 2px;
+.about-lead-word--accent {
+	color: var(--about-accent);
 }
 
 .about-reveal {
@@ -2696,7 +2746,6 @@ html.light .project-seg-button[aria-pressed='true']:hover {
 	.page-intro-seam,
 	.scroll-progress,
 	.kinetic-word,
-	.about-lead-sweep,
 	.about-proof-rule,
 	.nav-hit-pill,
 	.hero-cta::after {

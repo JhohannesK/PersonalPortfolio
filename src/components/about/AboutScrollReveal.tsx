@@ -2,8 +2,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-scroll';
 import {
 	ABOUT_AVAILABILITY,
-	ABOUT_INTRO_ACCENT,
-	ABOUT_INTRO_FULL,
 	ABOUT_PROOF,
 	ABOUT_WORKFLOW,
 	ACS_CASE,
@@ -12,74 +10,11 @@ import CountUp from '../motion/CountUp';
 import KineticWords from '../motion/KineticWords';
 import { springSnappy, springSoft } from '../motion/springs';
 import TiltCard from '../motion/TiltCard';
+import AboutHeadlineScrub from './AboutHeadlineScrub';
 
 type AboutScrollRevealProps = {
 	ready: boolean;
 };
-
-function AboutStatement({ ready }: { ready: boolean }) {
-	const reduce = useReducedMotion();
-	const accentAt = ABOUT_INTRO_FULL.indexOf(ABOUT_INTRO_ACCENT);
-	const before = ABOUT_INTRO_FULL.slice(0, accentAt).trimEnd();
-	const after = ABOUT_INTRO_FULL.slice(
-		accentAt + ABOUT_INTRO_ACCENT.length,
-	).trimStart();
-	const beforeWords = before.split(/\s+/).filter(Boolean);
-	const accentWords = ABOUT_INTRO_ACCENT.split(/\s+/).filter(Boolean);
-	const afterWords = after.split(/\s+/).filter(Boolean);
-
-	if (reduce) {
-		return (
-			<p className="about-lead">
-				{before}{' '}
-				<span className="about-lead-accent">{ABOUT_INTRO_ACCENT}</span>{' '}
-				{after}
-			</p>
-		);
-	}
-
-	let delayIndex = 0;
-
-	function wordSpan(word: string, className?: string) {
-		const delay = 0.08 + delayIndex * 0.028;
-		delayIndex += 1;
-		return (
-			<span key={`${word}-${delayIndex}`}>
-				<span className="kinetic-mask">
-					<motion.span
-						className={`kinetic-word${className ? ` ${className}` : ''}`}
-						initial={{ y: '110%' }}
-						animate={ready ? { y: '0%' } : { y: '110%' }}
-						transition={{ ...springSnappy, delay }}
-					>
-						{word}
-					</motion.span>
-				</span>{' '}
-			</span>
-		);
-	}
-
-	return (
-		<p className="about-lead">
-			{beforeWords.map((word) => wordSpan(word))}
-			<span className="about-lead-accent">
-				{accentWords.map((word) => wordSpan(word, 'about-lead-accent-text'))}
-				<motion.span
-					className="about-lead-sweep"
-					aria-hidden
-					initial={{ scaleX: 0 }}
-					animate={ready ? { scaleX: 1 } : { scaleX: 0 }}
-					transition={{
-						duration: 0.55,
-						ease: [0.16, 1, 0.3, 1],
-						delay: 0.42,
-					}}
-				/>
-			</span>
-			{afterWords.map((word) => wordSpan(word))}
-		</p>
-	);
-}
 
 const ACS_PILLS = [...ACS_CASE.architecture.nodes, ACS_CASE.architecture.auth];
 
@@ -95,7 +30,7 @@ export default function AboutScrollReveal({ ready }: AboutScrollRevealProps) {
 				delay={0}
 				stagger={0.04}
 			/>
-			<AboutStatement ready={ready} />
+			<AboutHeadlineScrub />
 
 			<ul className="about-proof">
 				{ABOUT_PROOF.map((item, index) => (
