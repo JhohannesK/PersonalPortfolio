@@ -1,8 +1,10 @@
+import aetherPreview from '../../assets/images/projects/aether@2x.webp';
 import codebaseDungeonPreview from '../../assets/images/projects/codebase-dungeon@2x.webp';
 import hamiPreview from '../../assets/images/projects/hami-phone.webp';
 import hakaloPreview from '../../assets/images/projects/hakalo@2x.webp';
 import kulipaPreview from '../../assets/images/projects/kulipa@2x.webp';
 import roastAndRulesPreview from '../../assets/images/projects/roast-and-rules@2x.webp';
+import shipboardPreview from '../../assets/images/projects/shipboard@2x.webp';
 import tipohizPreview from '../../assets/images/projects/tipohiz@2x.webp';
 
 export interface ProjectRepoLink {
@@ -311,6 +313,11 @@ export const projects: ProjectItem[] = [
 		accent: '#2dd4bf',
 		platform: 'web',
 		fullStack: true,
+		preview: {
+			src: shipboardPreview,
+			alt: 'ShipBoard: public Product Feedback board showing feature requests, vote counts, and status pills.',
+			kind: 'browser',
+		},
 	},
 	{
 		title: 'Aether',
@@ -335,5 +342,10 @@ export const projects: ProjectItem[] = [
 		accent: '#b8e986',
 		platform: 'web',
 		fullStack: true,
+		preview: {
+			src: aetherPreview,
+			alt: 'Aether: the landing hero showing Activate the network with Hunt, Bid, and Settle chips.',
+			kind: 'browser',
+		},
 	},
 ];
