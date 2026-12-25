@@ -102,14 +102,12 @@ const Hero = () => {
 			ref={heroRef}
 			className="flex flex-col items-center pt-24 px-10 pb-24 sm:pb-0 md:flex-row md:items-center md:justify-center md:px-12 md:pt-[16rem] md:pb-[16rem] md:gap-x-40 "
 		>
-			{/* Contains the image */}
-			<div className="rounded-4xl max-w-[30rem] md:w-96 bg-gradient-to-tr from-yellow-300 to-gray-700 border border-red-300/10">
-				{/* on top of the of the container */}
-				<div className="rounded-4xl w-full md:w-[100%] rotate-[10deg] hover:rotate-0 transition duration-500 bg-yellow-300">
+			<div className="hero-portrait max-w-[30rem] md:w-96 bg-gradient-to-tr from-yellow-300 to-gray-700 border border-red-300/10">
+				<div className="hero-portrait-card w-full bg-yellow-300">
 					<img
 						src={peep}
 						alt="ImageOne"
-						className="h-56 sm:h-80 w-full object-contain "
+						className="h-56 sm:h-80 w-full object-contain"
 					/>
 				</div>
 			</div>
@@ -151,8 +149,7 @@ const Hero = () => {
 					Passionately Curious Software Engineer
 				</p>
 				<div className="flex flex-col items-stretch gap-3 pt-5 sm:flex-row sm:items-center sm:justify-center sm:gap-x-4">
-					<Button className="h-11 bg-yellow-300 hover:text-black md:animate-float">
-						{' '}
+					<Button className="hero-cta h-11 rounded-[1rem] bg-yellow-300 px-6 hover:text-black md:animate-float">
 						Download CV
 					</Button>
 
@@ -165,7 +162,9 @@ const Hero = () => {
 						duration={400}
 						className="inline-flex"
 					>
-						<Button className="h-11 w-full bg-yellow-300 sm:w-auto">Let's Talk</Button>
+						<Button className="hero-cta h-11 w-full rounded-[1rem] bg-yellow-300 px-6 sm:w-auto">
+							Let's Talk
+						</Button>
 					</Link>
 				</div>
 			</div>

@@ -188,6 +188,7 @@ html.light {
 
 html {
 	background-color: var(--bg);
+	--radius: 0.75rem;
 }
 
 body {
@@ -315,6 +316,52 @@ body {
 	opacity: 1;
 	transform: translateY(0);
 	filter: blur(0);
+}
+
+/* —— Hero portrait card —— */
+.hero-portrait {
+	--hero-card-radius: 1.25rem;
+	border-radius: var(--hero-card-radius);
+	transform: translateZ(0);
+}
+
+.hero-portrait-card {
+	border-radius: var(--hero-card-radius);
+	overflow: hidden;
+	transform: translateZ(0);
+	transform-origin: center center;
+	backface-visibility: hidden;
+}
+
+button.hero-cta {
+	border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero-portrait {
+		animation: hero-portrait-float 6s ease-in-out infinite;
+	}
+
+	.hero-portrait-card {
+		transform: rotate(10deg) translateZ(0);
+		will-change: transform;
+		transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.hero-portrait:hover .hero-portrait-card,
+	.hero-portrait:focus-within .hero-portrait-card {
+		transform: rotate(0deg) translate3d(0, -6px, 0) scale(1.02);
+	}
+}
+
+@keyframes hero-portrait-float {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(0, -10px, 0);
+	}
 }
 
 .theme-fg {
@@ -2012,6 +2059,13 @@ html.light .project-seg-button[aria-pressed='true']:hover {
 	.nav-hover-label,
 	.text,
 	.icon {
+		transition: none !important;
+	}
+
+	.hero-portrait,
+	.hero-portrait-card {
+		animation: none !important;
+		transform: none !important;
 		transition: none !important;
 	}
 
