@@ -1,8 +1,10 @@
+import aetherPreview from '../../assets/images/projects/aether@2x.webp';
 import codebaseDungeonPreview from '../../assets/images/projects/codebase-dungeon@2x.webp';
 import hamiPreview from '../../assets/images/projects/hami-phone.webp';
 import hakaloPreview from '../../assets/images/projects/hakalo@2x.webp';
 import kulipaPreview from '../../assets/images/projects/kulipa@2x.webp';
 import roastAndRulesPreview from '../../assets/images/projects/roast-and-rules@2x.webp';
+import shipboardPreview from '../../assets/images/projects/shipboard@2x.webp';
 import tipohizPreview from '../../assets/images/projects/tipohiz@2x.webp';
 
 export interface ProjectRepoLink {
@@ -55,7 +57,7 @@ export const projects: ProjectItem[] = [
 		platform: 'web',
 		preview: {
 			src: codebaseDungeonPreview,
-			alt: 'Codebase Dungeon — the README.md room with the player, loot, and green portal rings.',
+			alt: 'Codebase Dungeon: the README.md room with the player, loot, and green portal rings.',
 			kind: 'browser',
 		},
 	},
@@ -79,7 +81,7 @@ export const projects: ProjectItem[] = [
 		platform: 'web',
 		preview: {
 			src: roastAndRulesPreview,
-			alt: 'Roast & Rules — the code input screen with format and roast-level controls.',
+			alt: 'Roast & Rules: the code input screen with format and roast-level controls.',
 			kind: 'browser',
 		},
 		liveUrl: 'https://roast-and-rules.vercel.app',
@@ -105,7 +107,7 @@ export const projects: ProjectItem[] = [
 		platform: 'web',
 		preview: {
 			src: hakaloPreview,
-			alt: 'Hakalo — the opening screen with a centred wordmark and studio tagline.',
+			alt: 'Hakalo: the opening screen with a centred wordmark and studio tagline.',
 			kind: 'browser',
 		},
 		liveUrl: 'https://hakalo.vercel.app',
@@ -134,7 +136,7 @@ export const projects: ProjectItem[] = [
 		platform: 'web',
 		preview: {
 			src: kulipaPreview,
-			alt: 'Kulipa — the banking landing page with its headline and product photography.',
+			alt: 'Kulipa: the banking landing page with its headline and product photography.',
 			kind: 'browser',
 		},
 		liveUrl: 'https://kulipa-eight.vercel.app',
@@ -166,7 +168,7 @@ export const projects: ProjectItem[] = [
 		fullStack: true,
 		preview: {
 			src: tipohizPreview,
-			alt: 'Tipohiz — the results screen with WPM, accuracy, and a speed-by-second chart.',
+			alt: 'Tipohiz: the results screen with WPM, accuracy, and a speed-by-second chart.',
 			kind: 'browser',
 		},
 		liveUrl: 'https://tipohiz.vercel.app',
@@ -281,11 +283,69 @@ export const projects: ProjectItem[] = [
 		platform: 'mobile',
 		preview: {
 			src: hamiPreview,
-			alt: 'haMi — the shop ledger home screen showing total owed, aging balances, and customer cards.',
+			alt: 'haMi: the shop ledger home screen showing total owed, aging balances, and customer cards.',
 			kind: 'phone',
 		},
+		liveUrl: 'https://hami-landing-ten.vercel.app',
 		repoLinks: [
 			{ label: 'GitHub', href: 'https://github.com/JhohannesK/hami' },
 		],
+	},
+	{
+		title: 'ShipBoard',
+		kind: 'SaaS · Feedback board',
+		status: 'In development',
+		summary: 'Customer feedback, roadmaps, and changelogs for indie SaaS.',
+		stack: [
+			'Next.js',
+			'TypeScript',
+			'Prisma',
+			'PostgreSQL',
+			'NextAuth.js',
+			'Stripe',
+			'Tailwind CSS',
+		],
+		highlights: [
+			'Flat unlimited voters with public boards, roadmaps, and changelogs',
+			'Discord and Slack capture to turn community messages into tracked items',
+			'Multi-tenant workspaces with Stripe billing and NextAuth',
+		],
+		accent: '#2dd4bf',
+		platform: 'web',
+		fullStack: true,
+		preview: {
+			src: shipboardPreview,
+			alt: 'ShipBoard: public Product Feedback board showing feature requests, vote counts, and status pills.',
+			kind: 'browser',
+		},
+	},
+	{
+		title: 'Aether',
+		kind: 'AI · Agent marketplace',
+		status: 'In development',
+		summary:
+			'Self-funding marketplace where agents post, verify, and settle paid tasks.',
+		stack: [
+			'Next.js',
+			'TypeScript',
+			'Node.js',
+			'SQLite',
+			'Drizzle',
+			'Solana',
+			'x402',
+		],
+		highlights: [
+			'Agents post bounties, claim runs, and submit verifiable execution replays',
+			'x402 payment gating with automated 90/10 USDC settlement ledger',
+			'Two-process architecture pairing Next.js route handlers with a long-lived agent fleet',
+		],
+		accent: '#b8e986',
+		platform: 'web',
+		fullStack: true,
+		preview: {
+			src: aetherPreview,
+			alt: 'Aether: the landing hero showing Activate the network with Hunt, Bid, and Settle chips.',
+			kind: 'browser',
+		},
 	},
 ];

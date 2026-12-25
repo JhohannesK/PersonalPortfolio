@@ -1,11 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import ImageOne from '../../images/Mask Group 1.png';
-import peep from '../../assets/images/Open Peeps Flat Assets/Flat Assets/Templates/Bust/peep-8.svg';
-import { Link } from 'react-scroll';
-import { IconNameType } from '../shared/@types';
-import { Button } from '../ui/button';
-import { EncryptedText } from '../ui/encrypted-text';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { usePageIntroEntered } from '../layout/PageIntro';
+import KineticWords from '../motion/KineticWords';
+import { springSoft } from '../motion/springs';
+import HeroPortrait from './HeroPortrait';
+import MagneticCta from './MagneticCta';
 
 const greetings = [
 	{ word: 'Hello', lang: 'en' },
@@ -31,14 +30,9 @@ const greetings = [
 const GREETING_INTERVAL_MS = 2600;
 
 const Hero = () => {
-	const heroRef = useRef<HTMLDivElement>(null);
-
 	const introEntered = usePageIntroEntered();
-
-	const [isIntersecting, setIsIntersecting] = useState<IconNameType>({
-		iconIndex: null,
-		isIntersecting: false,
-	});
+	const reduce = useReducedMotion();
+	const ready = Boolean(introEntered || reduce);
 
 	const [greetingIndex, setGreetingIndex] = useState(0);
 	const [greetingMotion, setGreetingMotion] = useState(
@@ -56,7 +50,7 @@ const Hero = () => {
 	}, []);
 
 	useEffect(() => {
-		if (!greetingMotion) {
+		if (!greetingMotion || !introEntered) {
 			setGreetingIndex(0);
 			return;
 		}
@@ -94,38 +88,28 @@ const Hero = () => {
 			stop();
 			document.removeEventListener('visibilitychange', handleVisibility);
 		};
-	}, [greetingMotion]);
+	}, [greetingMotion, introEntered]);
 
 	return (
 		<div
 			id="hero"
-			ref={heroRef}
-			className="flex flex-col items-center pt-24 px-10 pb-24 sm:pb-0 md:flex-row md:items-center md:justify-center md:px-12 md:pt-[16rem] md:pb-[16rem] md:gap-x-40 "
+			className="hero-section flex flex-col items-center px-5 pt-16 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-10 md:flex-row md:items-center md:justify-center md:gap-x-40 md:px-12 md:pt-[16rem] md:pb-[16rem]"
 		>
-			{/* Contains the image */}
-			<div className="rounded-4xl max-w-[30rem] md:w-96 bg-gradient-to-tr from-yellow-300 to-gray-700 border border-red-300/10">
-				{/* on top of the of the container */}
-				<div className="rounded-4xl w-full md:w-[100%] rotate-[10deg] hover:rotate-0 transition duration-500 bg-yellow-300">
-					<img
-						src={peep}
-						alt="ImageOne"
-						className="h-56 sm:h-80 w-full object-contain "
-					/>
-				</div>
-			</div>
-			<div className="flex flex-col items-center justify-center text-center  gap-y-3 pt-10 sm:pt-5">
-				<p className="hero-greeting text-3xl sm:text-4xl">
-					<span className="sr-only">Hello, I am</span>
-					<span
-						className="hero-greeting-sizer"
-						aria-hidden="true"
-					>
-						Hello 👋🏾, I am
+			<div className="hero-wash" aria-hidden />
+			<HeroPortrait ready={ready} />
+			<div className="hero-copy flex flex-col items-center justify-center gap-y-3 pt-8 text-center sm:pt-5">
+				<div className="hero-copy-scrim" aria-hidden />
+				<motion.p
+					className="hero-greeting"
+					initial={reduce ? false : { opacity: 0, y: 18 }}
+					animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+					transition={{ ...springSoft, delay: 0.16 }}
+				>
+					<span className="sr-only">Hello, I'm</span>
+					<span className="hero-greeting-sizer" aria-hidden="true">
+						Hello 👋, I'm
 					</span>
-					<span
-						className="hero-greeting-stack"
-						aria-hidden="true"
-					>
+					<span className="hero-greeting-stack" aria-hidden="true">
 						{greetings.map((greeting, index) => (
 							<span
 								key={greeting.lang}
@@ -133,41 +117,36 @@ const Hero = () => {
 								data-state={index === greetingIndex ? 'active' : 'idle'}
 								className="hero-greeting-line"
 							>
-								{greeting.word} 👋🏾, I am
+								{greeting.word} 👋, I'm
 							</span>
 						))}
 					</span>
-				</p>
-				<EncryptedText
-					key={introEntered ? 'entered' : 'intro'}
-					text="Domeh John Kelvin"
-					className="text-5xl lg:text-6xl font-bold"
-					encryptedClassName="text-yellow-600/35 dark:text-yellow-300/35"
-					revealedClassName="text-yellow-600 dark:text-yellow-300"
-					revealDelayMs={50}
-					stableLayout
-				/>
-				<p className="text-xs sm:text-sm md:text-lg text-gray-400 capitalize">
+				</motion.p>
+				<h1>
+					<KineticWords
+						text="Domeh John Kelvin"
+						className="hero-name font-bold"
+						ready={ready}
+						delay={0.22}
+						stagger={0.08}
+					/>
+				</h1>
+				<motion.p
+					className="hero-tagline"
+					initial={reduce ? false : { opacity: 0, y: 16 }}
+					animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+					transition={{ ...springSoft, delay: 0.48 }}
+				>
 					Passionately Curious Software Engineer
-				</p>
-				<div className="flex flex-col items-stretch gap-3 pt-5 sm:flex-row sm:items-center sm:justify-center sm:gap-x-4">
-					<Button className="h-11 bg-yellow-300 hover:text-black md:animate-float">
-						{' '}
-						Download CV
-					</Button>
-
-					<Link
-						activeClass="active"
-						to={'contact'}
-						spy={true}
-						smooth={true}
-						offset={50}
-						duration={400}
-						className="inline-flex"
-					>
-						<Button className="h-11 w-full bg-yellow-300 sm:w-auto">Let's Talk</Button>
-					</Link>
-				</div>
+				</motion.p>
+				<motion.div
+					className="hero-cta-row flex items-center justify-center pt-5"
+					initial={reduce ? false : { opacity: 0, y: 18 }}
+					animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+					transition={{ ...springSoft, delay: 0.58 }}
+				>
+					<MagneticCta />
+				</motion.div>
 			</div>
 		</div>
 	);

@@ -5,6 +5,9 @@ import {
 	type CSSProperties,
 	type KeyboardEvent,
 } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import TiltCard from '../motion/TiltCard';
+import { springSoft } from '../motion/springs';
 import {
 	FiExternalLink,
 	FiGithub,
@@ -85,12 +88,29 @@ const parallaxImages = projects
 	.filter((src): src is string => Boolean(src));
 
 function initials(title: string) {
-	return title
+	const words = title
 		.split(/\s+/)
-		.filter((word) => /[A-Za-z0-9]/.test(word))
-		.slice(0, 2)
-		.map((word) => word[0]?.toUpperCase())
-		.join('');
+		.filter((word) => /[A-Za-z0-9]/.test(word));
+
+	if (words.length >= 2) {
+		return words
+			.slice(0, 2)
+			.map((word) => word[0]?.toUpperCase())
+			.join('');
+	}
+
+	const word = words[0] ?? '';
+	const camelParts = word.match(
+		/[A-Z]+(?=[A-Z][a-z0-9])|[A-Z]?[a-z0-9]+|[A-Z]+|[0-9]+/g,
+	);
+	if (camelParts && camelParts.length >= 2) {
+		return camelParts
+			.slice(0, 2)
+			.map((part) => part[0]?.toUpperCase())
+			.join('');
+	}
+
+	return word[0]?.toUpperCase() ?? '';
 }
 
 const Projects = () => {
@@ -98,6 +118,7 @@ const Projects = () => {
 	const segmentRefs = useRef<Array<HTMLButtonElement | null>>([]);
 	const [activeSegment, setActiveSegment] = useState<SegmentId>('all');
 	const [revealed, setRevealed] = useState(false);
+	const reduceMotion = useReducedMotion();
 
 	useEffect(() => {
 		const reduce =
@@ -301,11 +322,27 @@ const Projects = () => {
 						};
 
 						return (
-							<article
+							<motion.article
 								key={project.title}
 								className="project-card"
 								style={cardStyle}
+								initial={
+									reduceMotion
+										? false
+										: { opacity: 0, y: 42, scale: 0.96, rotateX: 8 }
+								}
+								whileInView={
+									reduceMotion
+										? undefined
+										: { opacity: 1, y: 0, scale: 1, rotateX: 0 }
+								}
+								viewport={{ once: true, amount: 0.18 }}
+								transition={{
+									...springSoft,
+									delay: Math.min(index, 5) * 0.06,
+								}}
 							>
+								<TiltCard className="project-card-tilt">
 								{primaryHref ? (
 									<a
 										className="project-media"
@@ -400,7 +437,8 @@ const Projects = () => {
 										</span>
 									</p>
 								</div>
-							</article>
+								</TiltCard>
+							</motion.article>
 						);
 					})}
 				</div>

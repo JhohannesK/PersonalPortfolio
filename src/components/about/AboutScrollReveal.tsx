@@ -1,197 +1,192 @@
-import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Link } from 'react-scroll';
 import {
-	ABOUT_INTRO_ACCENT,
-	ABOUT_INTRO_FULL,
+	ABOUT_AVAILABILITY,
+	ABOUT_PROOF,
+	ABOUT_WORKFLOW,
+	ACS_CASE,
 } from '../../data/content/aboutStatement';
+import CountUp from '../motion/CountUp';
+import KineticWords from '../motion/KineticWords';
+import { springSnappy, springSoft } from '../motion/springs';
+import TiltCard from '../motion/TiltCard';
+import AboutHeadlineScrub from './AboutHeadlineScrub';
 
-type WordToken = { text: string; accent: boolean };
+type AboutScrollRevealProps = {
+	ready: boolean;
+};
 
-function tokenize(full: string, accentPhrase: string): WordToken[] {
-	const accentStart = full.indexOf(accentPhrase);
-	const accentEnd = accentStart >= 0 ? accentStart + accentPhrase.length : -1;
-	const raw = full.match(/\S+/g) ?? [];
-	let searchFrom = 0;
-	return raw.map((text) => {
-		const start = full.indexOf(text, searchFrom);
-		searchFrom = start + text.length;
-		const accent =
-			accentStart >= 0 &&
-			start >= accentStart &&
-			start + text.length <= accentEnd;
-		return { text, accent };
-	});
-}
+const ACS_PILLS = [...ACS_CASE.architecture.nodes, ACS_CASE.architecture.auth];
 
-function clamp(n: number, a: number, b: number) {
-	return Math.min(b, Math.max(a, n));
-}
-
-function scrollProgressThrough(el: HTMLElement | null) {
-	if (!el) return 0;
-	const rect = el.getBoundingClientRect();
-	const h = el.offsetHeight;
-	const winH = window.innerHeight;
-	const denom = h - winH;
-	if (denom <= 0) return 1;
-	return clamp(-rect.top / denom, 0, 1);
-}
-
-// On mobile the sentence reveals by phrase instead of per word so each pixel
-// of scroll moves something and nothing reads as lag.
-const PHRASES: WordToken[] = [
-	{ text: "I'm a selectively skilled", accent: false },
-	{ text: 'software engineer', accent: true },
-	{
-		text: 'with strong focus on producing high quality & impactful software solutions.',
-		accent: false,
-	},
-];
-
-const CORAL = 'var(--accent)';
-const FINISH_AT = 0.85; // reveal completes as the pin releases
-
-export default function AboutScrollReveal() {
-	const trackRef = useRef<HTMLDivElement>(null);
-	const copyRef = useRef<HTMLDivElement>(null);
-	const rafRef = useRef(0);
-	const [progress, setProgress] = useState(0);
-	const [reducedMotion, setReducedMotion] = useState(false);
-	const [isHoveringText, setIsHoveringText] = useState(false);
-	const [mobile, setMobile] = useState<boolean>(
-		typeof window !== 'undefined' && window.innerWidth < 768,
-	);
-
-	const words = useRef(tokenize(ABOUT_INTRO_FULL, ABOUT_INTRO_ACCENT)).current;
-	const items = mobile ? PHRASES : words;
-	const n = items.length;
-	// Stagger items across 0 → FINISH_AT so the last one lands at 85%. Mobile
-	// reveals by phrase (3 items) so each pixel of scroll moves something.
-	const spread = mobile ? n / FINISH_AT : n + 4;
-	const fadeWindow = mobile ? 1 : 2.2;
-
-	const spotlightSize = isHoveringText ? 'clamp(180px, 24vw, 320px)' : '0px';
-	const spotlightStyle = {
-		backgroundColor: CORAL,
-	};
-	const overlayStyle = {
-		clipPath: `circle(${spotlightSize} at var(--spot-x, 100%) var(--spot-y, 40%))`,
-		WebkitClipPath: `circle(${spotlightSize} at var(--spot-x, 100%) var(--spot-y, 40%))`,
-	};
-
-	useEffect(() => {
-		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-		setReducedMotion(mq.matches);
-		const onMq = () => setReducedMotion(mq.matches);
-		mq.addEventListener('change', onMq);
-
-		const resizeMq = window.matchMedia('(max-width: 767px)');
-		setMobile(resizeMq.matches);
-		const onResizeMq = () => setMobile(resizeMq.matches);
-		resizeMq.addEventListener('change', onResizeMq);
-
-		const tick = () => {
-			setProgress(scrollProgressThrough(trackRef.current));
-		};
-		const onScroll = () => {
-			if (rafRef.current) cancelAnimationFrame(rafRef.current);
-			rafRef.current = requestAnimationFrame(tick);
-		};
-
-		tick();
-		window.addEventListener('scroll', onScroll, { passive: true });
-		window.addEventListener('resize', onScroll, { passive: true });
-
-		return () => {
-			mq.removeEventListener('change', onMq);
-			resizeMq.removeEventListener('change', onResizeMq);
-			window.removeEventListener('scroll', onScroll);
-			window.removeEventListener('resize', onScroll);
-			if (rafRef.current) cancelAnimationFrame(rafRef.current);
-		};
-	}, []);
+export default function AboutScrollReveal({ ready }: AboutScrollRevealProps) {
+	const reduce = useReducedMotion();
 
 	return (
-		<div
-			ref={trackRef}
-			className="about-scroll-track relative min-h-[120vh] md:min-h-[200vh] w-full"
-		>
-			<div className="about-scroll-sticky sticky top-0 flex min-h-[min(85svh,820px)] flex-col justify-center px-0 pb-16 pt-8 md:pb-24 md:pt-12">
-				<h2 className="w-full text-center text-4xl font-bold uppercase tracking-wider sm:text-5xl">
-					<span className="contact-headline-shimmer">About me</span>
-				</h2>
+		<div className="about-body">
+			<KineticWords
+				text="About me"
+				className="about-kicker"
+				ready={ready}
+				delay={0}
+				stagger={0.04}
+			/>
+			<AboutHeadlineScrub />
 
-				<div
-					ref={copyRef}
-					className="about-scroll-copy relative mx-auto mt-8 max-w-5xl text-center md:mt-10"
-					onMouseEnter={() => setIsHoveringText(true)}
-					onMouseLeave={() => setIsHoveringText(false)}
-					onMouseMove={(e) => {
-						const rect = e.currentTarget.getBoundingClientRect();
-						if (!rect.width || !rect.height) return;
-						const x = ((e.clientX - rect.left) / rect.width) * 100;
-						const y = ((e.clientY - rect.top) / rect.height) * 100;
-						const el = copyRef.current;
-						if (!el) return;
-						el.style.setProperty('--spot-x', `${x}%`);
-						el.style.setProperty('--spot-y', `${y}%`);
-					}}
-				>
-					<span
-						className={`about-follow-dot ${isHoveringText ? 'about-follow-dot--active' : ''}`}
-						style={spotlightStyle}
-						aria-hidden
-					/>
-					<p className="about-scroll-lead relative z-20 text-center text-[clamp(1.65rem,4.5vw,3.35rem)] font-bold leading-[1.12] tracking-tight text-fg">
-						{items.map((item, i) => {
-							const t = reducedMotion
-								? 1
-								: clamp((progress * spread - i) / fadeWindow, 0, 1);
-							const opacity = reducedMotion ? 1 : 0.08 + 0.92 * t;
-							return (
-								<span
-									key={`${i}-${item.text}`}
-									className={item.accent ? 'about-scroll-accent' : undefined}
-									style={{
-										opacity,
-										color: item.accent ? CORAL : undefined,
-										transition: reducedMotion
-											? undefined
-											: 'opacity 0.12s ease-out',
-									}}
-								>
-									{item.text}
-									{i < n - 1 ? ' ' : ''}
-								</span>
-							);
-						})}
-					</p>
-					<p
-						className="about-scroll-lead about-scroll-lead--overlay pointer-events-none absolute inset-0 z-30 text-center text-[clamp(1.65rem,4.5vw,3.35rem)] font-bold leading-[1.12] tracking-tight"
-						style={overlayStyle}
-						aria-hidden
+			<ul className="about-proof">
+				{ABOUT_PROOF.map((item, index) => (
+					<li key={item.stat} className="about-proof-item">
+						{index > 0 ? (
+							<motion.span
+								className="about-proof-rule"
+								aria-hidden
+								initial={reduce ? false : { scaleX: 0, scaleY: 0 }}
+								animate={
+									ready || reduce
+										? { scaleX: 1, scaleY: 1 }
+										: { scaleX: 0, scaleY: 0 }
+								}
+								transition={{
+									duration: 0.55,
+									ease: [0.16, 1, 0.3, 1],
+									delay: 0.12 + index * 0.08,
+								}}
+							/>
+						) : null}
+						<p className="about-proof-stat">
+							<CountUp stat={item.stat} />
+							<motion.span
+								className="about-proof-label"
+								initial={reduce ? false : { opacity: 0, y: 8 }}
+								animate={
+									ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }
+								}
+								transition={{ ...springSoft, delay: 0.18 + index * 0.08 }}
+							>
+								{' '}
+								{item.label}
+							</motion.span>
+						</p>
+						<motion.p
+							className="about-proof-detail"
+							initial={reduce ? false : { opacity: 0, y: 10 }}
+							animate={
+								ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }
+							}
+							transition={{ ...springSoft, delay: 0.26 + index * 0.08 }}
+						>
+							{item.detail}
+						</motion.p>
+					</li>
+				))}
+			</ul>
+
+			<div className="about-workflow">
+				{ABOUT_WORKFLOW.map((row, index) => (
+					<motion.p
+						key={row.label}
+						className="about-workflow-row"
+						initial={reduce ? false : { opacity: 0, y: 12 }}
+						animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+						transition={{ ...springSoft, delay: 0.2 + index * 0.07 }}
 					>
-						{items.map((item, i) => {
-							return (
-								<span
-									key={`overlay-${i}-${item.text}`}
-									className={
-										item.accent
-											? 'about-scroll-accent about-scroll-accent--overlay'
-											: undefined
-									}
-									style={{
-										opacity: 1,
-										color: '#111111',
-									}}
-								>
-									{item.text}
-									{i < n - 1 ? ' ' : ''}
-								</span>
-							);
-						})}
-					</p>
-				</div>
+						<span className="about-workflow-label">{row.label}</span>
+						<span className="about-workflow-value">{row.value}</span>
+					</motion.p>
+				))}
 			</div>
+
+			<motion.article
+				className="about-case"
+				initial={
+					reduce ? false : { opacity: 0, y: 36, scale: 0.97, rotateX: 8 }
+				}
+				animate={
+					ready
+						? { opacity: 1, y: 0, scale: 1, rotateX: 0 }
+						: { opacity: 0, y: 36, scale: 0.97, rotateX: 8 }
+				}
+				transition={{ ...springSoft, delay: 0.18 }}
+				style={{ transformPerspective: 1000 }}
+			>
+				<TiltCard>
+					<p className="about-case-kicker">{ACS_CASE.kicker}</p>
+					<div className="about-case-head">
+						<h3 className="about-case-title">{ACS_CASE.title}</h3>
+						<p className="about-case-kind">{ACS_CASE.kind}</p>
+					</div>
+
+					<dl className="about-case-grid">
+						<div>
+							<dt>{ACS_CASE.problem.label}</dt>
+							<dd>{ACS_CASE.problem.body}</dd>
+						</div>
+						<div>
+							<dt>{ACS_CASE.architecture.label}</dt>
+							<dd>{ACS_CASE.architecture.body}</dd>
+						</div>
+						<div>
+							<dt>{ACS_CASE.role.label}</dt>
+							<dd>{ACS_CASE.role.body}</dd>
+						</div>
+						<div>
+							<dt>{ACS_CASE.impact.label}</dt>
+							<dd>{ACS_CASE.impact.body}</dd>
+						</div>
+					</dl>
+
+					<div className="about-case-arch" aria-hidden="true">
+						{ACS_PILLS.map((pill, index) => (
+							<motion.span
+								key={pill}
+								className="about-case-arch-node"
+								initial={reduce ? false : { opacity: 0, y: 12, scale: 0.82 }}
+								animate={
+									ready
+										? { opacity: 1, y: 0, scale: 1 }
+										: { opacity: 0, y: 12, scale: 0.82 }
+								}
+								whileHover={reduce ? undefined : { scale: 1.08, y: -2 }}
+								transition={{
+									...springSnappy,
+									delay: 0.28 + index * 0.07,
+								}}
+							>
+								{pill}
+							</motion.span>
+						))}
+					</div>
+				</TiltCard>
+			</motion.article>
+
+			<motion.p
+				className="about-availability"
+				initial={reduce ? false : { opacity: 0, y: 10 }}
+				animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+				transition={{ ...springSoft, delay: 0.32 }}
+			>
+				{ABOUT_AVAILABILITY}{' '}
+				<Link
+					to="projects"
+					href="#projects"
+					smooth
+					duration={500}
+					offset={-20}
+					className="about-availability-link"
+				>
+					Selected work
+				</Link>
+				<span aria-hidden="true"> · </span>
+				<Link
+					to="contact"
+					href="#contact"
+					smooth
+					duration={500}
+					offset={-20}
+					className="about-availability-link"
+				>
+					Contact
+				</Link>
+			</motion.p>
 		</div>
 	);
 }
