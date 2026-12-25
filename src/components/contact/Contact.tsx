@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { FaCalendarAlt, FaGithub, FaTwitter } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
+import { useSectionReveal } from '../../hooks/useSectionReveal';
 import GhanaTimeZone from './GhanaTimeZone';
 
 const links = [
@@ -35,26 +36,8 @@ const links = [
 ] as const;
 
 const Contact = () => {
-	const contactRef = useRef<HTMLDivElement>(null);
-	const [revealed, setRevealed] = useState(false);
-
-	useEffect(() => {
-		const reduce =
-			typeof window !== 'undefined' &&
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (reduce) setRevealed(true);
-
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) setRevealed(true);
-			},
-			{ threshold: 0.22, rootMargin: '0px 0px -10% 0px' }
-		);
-
-		const node = contactRef.current;
-		if (node) observer.observe(node);
-		return () => observer.disconnect();
-	}, []);
+	const contactRef = useRef<HTMLElement>(null);
+	const [revealed] = useSectionReveal(contactRef);
 
 	return (
 		<section

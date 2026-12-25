@@ -1,11 +1,11 @@
 import {
-	useEffect,
 	useRef,
 	useState,
 	type CSSProperties,
 	type KeyboardEvent,
 } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { useSectionReveal } from '../../hooks/useSectionReveal';
 import TiltCard from '../motion/TiltCard';
 import { springSoft } from '../motion/springs';
 import {
@@ -115,32 +115,11 @@ function initials(title: string) {
 
 const Projects = () => {
 	const projectsRef = useRef<HTMLElement>(null);
+	const introRef = useRef<HTMLDivElement>(null);
 	const segmentRefs = useRef<Array<HTMLButtonElement | null>>([]);
 	const [activeSegment, setActiveSegment] = useState<SegmentId>('all');
-	const [revealed, setRevealed] = useState(false);
+	const [revealed, reveal] = useSectionReveal(introRef);
 	const reduceMotion = useReducedMotion();
-
-	useEffect(() => {
-		const reduce =
-			typeof window !== 'undefined' &&
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (reduce) setRevealed(true);
-
-		const revealObserver = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) setRevealed(true);
-			},
-			{ threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
-		);
-
-		if (projectsRef.current) {
-			revealObserver.observe(projectsRef.current);
-		}
-
-		return () => {
-			revealObserver.disconnect();
-		};
-	}, []);
 
 	function selectSegment(segment: SegmentId) {
 		if (segment === activeSegment) {
@@ -227,11 +206,14 @@ const Projects = () => {
 			className={`project-section relative z-10 mt-16 flex flex-col items-center px-4 pb-2 sm:px-5 md:mt-24 md:px-8 lg:px-10${
 				revealed ? ' project-section--visible' : ''
 			}`}
-			onFocus={() => setRevealed(true)}
+			onFocus={reveal}
 		>
-			<div className="project-parallax relative flex min-h-[390px] w-full flex-col items-center justify-center overflow-hidden py-8 sm:min-h-[480px] sm:py-12">
+			<div
+				ref={introRef}
+				className="project-parallax relative flex min-h-[390px] w-full flex-col items-center justify-center overflow-hidden py-8 sm:min-h-[480px] sm:py-12"
+			>
 				<div
-					className="pointer-events-none absolute inset-0"
+					className="pointer-events-none absolute inset-0 z-0"
 					aria-hidden="true"
 				>
 					<ParallaxHeroImages
@@ -239,7 +221,7 @@ const Projects = () => {
 						className="opacity-45 [mask-image:radial-gradient(ellipse_at_center,transparent_52%,black_94%)] dark:opacity-40 xl:opacity-55 xl:[mask-image:radial-gradient(ellipse_at_center,transparent_18%,black_62%)] dark:xl:opacity-45"
 					/>
 				</div>
-				<header className="relative z-10 flex w-full flex-col items-center text-center">
+				<header className="relative z-10 flex w-full flex-col items-center px-2 text-center">
 					<h2 className="project-head text-4xl font-bold uppercase tracking-[0.11em] sm:text-5xl">
 						<span className="contact-headline-shimmer">Projects</span>
 					</h2>

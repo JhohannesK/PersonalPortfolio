@@ -979,11 +979,19 @@ html.light .ghana-tz-digital {
 	transform-style: preserve-3d;
 }
 
+.project-section--visible .project-head,
+.project-section--visible .project-intro {
+	opacity: 1;
+	translate: 0 0;
+}
+
 .project-section--visible .project-intro {
 	transition-delay: 80ms;
 }
 
 .project-section--visible .project-seg-wrap {
+	opacity: 1;
+	translate: 0 0;
 	transition-delay: 150ms;
 }
 
