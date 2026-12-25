@@ -1,4 +1,5 @@
 import { useTheme } from '../../util/theme';
+import { Wordmark } from './Wordmark';
 
 const Header = () => {
 	const { theme, toggleTheme } = useTheme();
@@ -6,18 +7,15 @@ const Header = () => {
 
 	return (
 		<header className="site-header flex items-center justify-between gap-4 px-5 py-5 sm:px-8">
-			<p className="font-bold tracking-wide text-accent-soft text-2xl">
-				<code>
-					{'<'}Domeh.<span className="text-red-500">sh</span>
-					{'/>'}
-				</code>
+			<p className="site-wordmark-wrap">
+				<Wordmark />
 			</p>
 
 			<button
 				type="button"
 				onClick={toggleTheme}
 				className="theme-toggle"
-				aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+				aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
 				title={isDark ? 'Light mode' : 'Dark mode'}
 			>
 				<span

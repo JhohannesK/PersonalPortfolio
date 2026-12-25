@@ -6,6 +6,7 @@ import {
 	useState,
 } from 'react';
 import { ImageGenerationLoader } from '../ui/image-generation-loader';
+import { Wordmark } from './Wordmark';
 
 type Phase = 'loading' | 'splash';
 
@@ -215,11 +216,8 @@ export default function PageIntro({ children }: { children: React.ReactNode }) {
 							pointerEvents: phase === 'splash' ? 'auto' : 'none',
 						}}
 					>
-						<p className="text-[1.3rem] font-semibold tracking-wide text-accent-soft sm:text-[1.5rem]">
-							<code>
-								{'<'}Domeh.<span className="text-danger">sh</span>
-								{'/>'}
-							</code>
+						<p className="site-wordmark-wrap site-wordmark-wrap--splash">
+							<Wordmark />
 						</p>
 						<button
 							type="button"

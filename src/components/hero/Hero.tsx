@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import ImageOne from '../../images/Mask Group 1.png';
+import { useEffect, useRef, useState } from 'react';
 import peep from '../../assets/images/Open Peeps Flat Assets/Flat Assets/Templates/Bust/peep-8.svg';
 import { Link } from 'react-scroll';
 import { IconNameType } from '../shared/@types';
@@ -100,25 +99,25 @@ const Hero = () => {
 		<div
 			id="hero"
 			ref={heroRef}
-			className="flex flex-col items-center pt-24 px-10 pb-24 sm:pb-0 md:flex-row md:items-center md:justify-center md:px-12 md:pt-[16rem] md:pb-[16rem] md:gap-x-40 "
+			className="hero-section flex flex-col items-center px-5 pt-16 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-10 md:flex-row md:items-center md:justify-center md:px-12 md:pt-[16rem] md:pb-[16rem] md:gap-x-40"
 		>
 			<div className="hero-portrait max-w-[30rem] md:w-96 bg-gradient-to-tr from-yellow-300 to-gray-700 border border-red-300/10">
 				<div className="hero-portrait-card w-full bg-yellow-300">
 					<img
 						src={peep}
-						alt="ImageOne"
+						alt="Illustrated portrait of Kelvin"
 						className="h-56 sm:h-80 w-full object-contain"
 					/>
 				</div>
 			</div>
-			<div className="flex flex-col items-center justify-center text-center  gap-y-3 pt-10 sm:pt-5">
-				<p className="hero-greeting text-3xl sm:text-4xl">
-					<span className="sr-only">Hello, I am</span>
+			<div className="hero-copy flex flex-col items-center justify-center text-center gap-y-3 pt-8 sm:pt-5">
+				<p className="hero-greeting">
+					<span className="sr-only">Hello, I'm</span>
 					<span
 						className="hero-greeting-sizer"
 						aria-hidden="true"
 					>
-						Hello 👋🏾, I am
+						Hello 👋, I'm
 					</span>
 					<span
 						className="hero-greeting-stack"
@@ -131,7 +130,7 @@ const Hero = () => {
 								data-state={index === greetingIndex ? 'active' : 'idle'}
 								className="hero-greeting-line"
 							>
-								{greeting.word} 👋🏾, I am
+								{greeting.word} 👋, I'm
 							</span>
 						))}
 					</span>
@@ -139,20 +138,16 @@ const Hero = () => {
 				<EncryptedText
 					key={introEntered ? 'entered' : 'intro'}
 					text="Domeh John Kelvin"
-					className="text-5xl lg:text-6xl font-bold"
-					encryptedClassName="text-yellow-600/35 dark:text-yellow-300/35"
-					revealedClassName="text-yellow-600 dark:text-yellow-300"
+					className="hero-name font-bold"
+					encryptedClassName="hero-name-encrypted"
+					revealedClassName="hero-name-revealed"
 					revealDelayMs={50}
 					stableLayout
 				/>
-				<p className="text-xs sm:text-sm md:text-lg text-gray-400 capitalize">
+				<p className="hero-tagline">
 					Passionately Curious Software Engineer
 				</p>
-				<div className="flex flex-col items-stretch gap-3 pt-5 sm:flex-row sm:items-center sm:justify-center sm:gap-x-4">
-					<Button className="hero-cta h-11 rounded-[1rem] bg-yellow-300 px-6 hover:text-black md:animate-float">
-						Download CV
-					</Button>
-
+				<div className="hero-cta-row flex items-center justify-center pt-5">
 					<Link
 						activeClass="active"
 						to={'contact'}
@@ -162,7 +157,7 @@ const Hero = () => {
 						duration={400}
 						className="inline-flex"
 					>
-						<Button className="hero-cta h-11 w-full rounded-[1rem] bg-yellow-300 px-6 sm:w-auto">
+						<Button className="hero-cta min-h-11 rounded-[1rem] px-8">
 							Let's Talk
 						</Button>
 					</Link>
