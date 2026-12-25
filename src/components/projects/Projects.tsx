@@ -85,12 +85,29 @@ const parallaxImages = projects
 	.filter((src): src is string => Boolean(src));
 
 function initials(title: string) {
-	return title
+	const words = title
 		.split(/\s+/)
-		.filter((word) => /[A-Za-z0-9]/.test(word))
-		.slice(0, 2)
-		.map((word) => word[0]?.toUpperCase())
-		.join('');
+		.filter((word) => /[A-Za-z0-9]/.test(word));
+
+	if (words.length >= 2) {
+		return words
+			.slice(0, 2)
+			.map((word) => word[0]?.toUpperCase())
+			.join('');
+	}
+
+	const word = words[0] ?? '';
+	const camelParts = word.match(
+		/[A-Z]+(?=[A-Z][a-z0-9])|[A-Z]?[a-z0-9]+|[A-Z]+|[0-9]+/g,
+	);
+	if (camelParts && camelParts.length >= 2) {
+		return camelParts
+			.slice(0, 2)
+			.map((part) => part[0]?.toUpperCase())
+			.join('');
+	}
+
+	return word[0]?.toUpperCase() ?? '';
 }
 
 const Projects = () => {
