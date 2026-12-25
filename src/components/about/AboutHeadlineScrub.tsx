@@ -49,7 +49,7 @@ function ScrubWord({
 	reduce: boolean;
 }) {
 	const { theme } = useTheme();
-	const floor = accent ? 0.38 : theme === 'dark' ? 0.25 : 0.28;
+	const floor = accent ? 0.34 : theme === 'dark' ? 0.26 : 0.22;
 	const start = (index / total) * 0.72;
 	const end = start + 0.28;
 	const floorRef = useRef(floor);
@@ -82,7 +82,7 @@ export default function AboutHeadlineScrub() {
 	const reduce = Boolean(useReducedMotion());
 	const { scrollYProgress } = useScroll({
 		target: ref,
-		offset: ['start 0.85', 'center 0.48'],
+		offset: ['start 0.85', 'center 0.5'],
 	});
 
 	return (

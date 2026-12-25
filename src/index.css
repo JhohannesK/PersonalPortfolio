@@ -225,6 +225,7 @@ body {
 	background-color: var(--bg);
 	color: var(--fg);
 	padding-bottom: calc(72px + env(safe-area-inset-bottom) + 32px);
+	overflow-x: clip;
 }
 
 .hero-wash {
@@ -507,6 +508,7 @@ html.dark .hero-copy-scrim {
 .hero-section {
 	position: relative;
 	isolation: isolate;
+	overflow-x: clip;
 }
 
 .hero-portrait,
@@ -1583,7 +1585,8 @@ html.light .project-seg-button[aria-pressed='true']:hover {
 /* About: depth, mesh, orbit rings, 3D bento */
 .about-section {
 	position: relative;
-	overflow: visible;
+	overflow-x: clip;
+	overflow-y: visible;
 	isolation: auto;
 }
 
@@ -1611,14 +1614,17 @@ html.light .project-seg-button[aria-pressed='true']:hover {
 }
 
 .about-lead {
-	margin: 0 auto;
-	max-width: 38rem;
+	margin: 1.35rem auto 2.1rem;
+	max-width: min(64rem, 100%);
+	width: 100%;
+	padding-inline: 0;
 	text-align: center;
-	font-size: clamp(1.35rem, 3.6vw, 2.05rem);
-	font-weight: 650;
-	line-height: 1.28;
-	letter-spacing: -0.03em;
+	font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+	font-weight: 700;
+	line-height: 1.13;
+	letter-spacing: -0.025em;
 	text-wrap: balance;
+	overflow-wrap: break-word;
 	color: var(--about-ink);
 }
 
@@ -1839,6 +1845,11 @@ html.light .project-seg-button[aria-pressed='true']:hover {
 @media (min-width: 768px) {
 	.about-body {
 		gap: 2.1rem;
+	}
+
+	.about-lead {
+		margin: 1.85rem auto 2.75rem;
+		line-height: 1.12;
 	}
 
 	.about-proof {
