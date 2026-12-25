@@ -38,7 +38,7 @@ const About = () => {
 			}`}
 		>
 			<div className="relative z-10 mx-auto max-w-5xl">
-				<AboutScrollReveal />
+				<AboutScrollReveal ready={revealed} />
 			</div>
 		</section>
 	);

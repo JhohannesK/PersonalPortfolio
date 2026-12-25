@@ -8,12 +8,14 @@ import Footer from './components/layout/Footer';
 import AppProvider from './util/Context';
 import Contact from './components/contact/Contact';
 import PageIntro from './components/layout/PageIntro';
+import ScrollProgress from './components/layout/ScrollProgress';
 
 function App() {
 	return (
 		<AppProvider>
 			<PageIntro>
 				<div className="app-shell relative w-full font-sans antialiased dark:bg-[url('./assets/images/blur-stain.jpg')] dark:bg-contain dark:bg-no-repeat dark:bg-top">
+					<ScrollProgress />
 					<div className="app-shell-scrim pointer-events-none absolute inset-0" aria-hidden />
 					<div className="relative z-10 mx-auto 2xl:max-w-7xl">
 						<Header />
