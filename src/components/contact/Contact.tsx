@@ -71,7 +71,7 @@ const Contact = () => {
 						<span className='contact-headline-shimmer'>Let&apos;s build</span>
 					</h2>
 					<p className='contact-intro mx-auto mt-4 max-w-xl text-sm text-muted md:text-base'>
-						Products, prototypes, shaders, infra — if it ships in a browser or
+						Products, prototypes, shaders, infra: if it ships in a browser or
 						on the edge, I&apos;m interested.
 					</p>
 				</div>
@@ -83,7 +83,7 @@ const Contact = () => {
 						</p>
 						<p className='mt-2 text-left text-base font-medium text-fg-secondary md:text-lg'>
 							Taking select collaborations &amp; full-stack builds. Prefer async
-							first — or book a quick call.
+							first, or book a quick call.
 						</p>
 						<div className='mt-4 flex flex-wrap gap-2'>
 							<span className='contact-chip'>TypeScript</span>

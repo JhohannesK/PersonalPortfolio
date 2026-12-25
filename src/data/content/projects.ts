@@ -55,7 +55,7 @@ export const projects: ProjectItem[] = [
 		platform: 'web',
 		preview: {
 			src: codebaseDungeonPreview,
-			alt: 'Codebase Dungeon — the README.md room with the player, loot, and green portal rings.',
+			alt: 'Codebase Dungeon: the README.md room with the player, loot, and green portal rings.',
 			kind: 'browser',
 		},
 	},
@@ -79,7 +79,7 @@ export const projects: ProjectItem[] = [
 		platform: 'web',
 		preview: {
 			src: roastAndRulesPreview,
-			alt: 'Roast & Rules — the code input screen with format and roast-level controls.',
+			alt: 'Roast & Rules: the code input screen with format and roast-level controls.',
 			kind: 'browser',
 		},
 		liveUrl: 'https://roast-and-rules.vercel.app',
@@ -105,7 +105,7 @@ export const projects: ProjectItem[] = [
 		platform: 'web',
 		preview: {
 			src: hakaloPreview,
-			alt: 'Hakalo — the opening screen with a centred wordmark and studio tagline.',
+			alt: 'Hakalo: the opening screen with a centred wordmark and studio tagline.',
 			kind: 'browser',
 		},
 		liveUrl: 'https://hakalo.vercel.app',
@@ -134,7 +134,7 @@ export const projects: ProjectItem[] = [
 		platform: 'web',
 		preview: {
 			src: kulipaPreview,
-			alt: 'Kulipa — the banking landing page with its headline and product photography.',
+			alt: 'Kulipa: the banking landing page with its headline and product photography.',
 			kind: 'browser',
 		},
 		liveUrl: 'https://kulipa-eight.vercel.app',
@@ -166,7 +166,7 @@ export const projects: ProjectItem[] = [
 		fullStack: true,
 		preview: {
 			src: tipohizPreview,
-			alt: 'Tipohiz — the results screen with WPM, accuracy, and a speed-by-second chart.',
+			alt: 'Tipohiz: the results screen with WPM, accuracy, and a speed-by-second chart.',
 			kind: 'browser',
 		},
 		liveUrl: 'https://tipohiz.vercel.app',
@@ -281,7 +281,7 @@ export const projects: ProjectItem[] = [
 		platform: 'mobile',
 		preview: {
 			src: hamiPreview,
-			alt: 'haMi — the shop ledger home screen showing total owed, aging balances, and customer cards.',
+			alt: 'haMi: the shop ledger home screen showing total owed, aging balances, and customer cards.',
 			kind: 'phone',
 		},
 		liveUrl: 'https://hami-landing-ten.vercel.app',

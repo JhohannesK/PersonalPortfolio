@@ -27,7 +27,7 @@ const Footer = () => {
 							Domeh John Kelvin
 						</p>
 						<p className='mt-2 text-sm leading-relaxed text-muted md:text-[0.95rem]'>
-							Full-stack &amp; frontend craft — shipping interfaces that feel as good
+							Full-stack &amp; frontend craft: shipping interfaces that feel as good
 							as they look.
 						</p>
 					</div>
