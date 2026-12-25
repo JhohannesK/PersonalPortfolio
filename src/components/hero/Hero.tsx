@@ -50,7 +50,7 @@ const Hero = () => {
 	}, []);
 
 	useEffect(() => {
-		if (!greetingMotion) {
+		if (!greetingMotion || !introEntered) {
 			setGreetingIndex(0);
 			return;
 		}
@@ -88,7 +88,7 @@ const Hero = () => {
 			stop();
 			document.removeEventListener('visibilitychange', handleVisibility);
 		};
-	}, [greetingMotion]);
+	}, [greetingMotion, introEntered]);
 
 	return (
 		<div
