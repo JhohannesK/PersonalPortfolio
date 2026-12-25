@@ -39,10 +39,10 @@ function scrollProgressThrough(el: HTMLElement | null) {
 // On mobile the sentence reveals by phrase instead of per word so each pixel
 // of scroll moves something and nothing reads as lag.
 const PHRASES: WordToken[] = [
-	{ text: "I'm a selectively skilled", accent: false },
+	{ text: "I'm a", accent: false },
 	{ text: 'software engineer', accent: true },
 	{
-		text: 'with strong focus on producing high quality & impactful software solutions.',
+		text: 'who goes deep rather than wide, focused on building high-quality software that makes a real impact.',
 		accent: false,
 	},
 ];

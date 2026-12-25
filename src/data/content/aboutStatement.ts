@@ -1,5 +1,5 @@
 /** Full one-line intro; substring `ACCENT` is highlighted in coral. */
 export const ABOUT_INTRO_FULL =
-	"I'm a selectively skilled software engineer with strong focus on producing high quality & impactful software solutions.";
+	"I'm a software engineer who goes deep rather than wide, focused on building high-quality software that makes a real impact.";
 
 export const ABOUT_INTRO_ACCENT = 'software engineer';
