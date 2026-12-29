@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
-import { Link } from 'react-scroll';
 import { Button } from '../ui/button';
 import { springMagnet } from '../motion/springs';
+import AppLink from '../shared/AppLink';
 
 const MAGNET_RANGE = 16;
 
@@ -13,15 +13,7 @@ export default function MagneticCta() {
 	const springY = useSpring(y, springMagnet);
 
 	return (
-		<Link
-			activeClass="active"
-			to="contact"
-			spy
-			smooth
-			offset={50}
-			duration={400}
-			className="hero-cta-magnet inline-flex"
-		>
+		<AppLink href="/experience" className="hero-cta-magnet inline-flex">
 			<motion.div
 				style={reduce ? undefined : { x: springX, y: springY }}
 				whileTap={reduce ? undefined : { scale: 0.96 }}
@@ -39,9 +31,9 @@ export default function MagneticCta() {
 				}}
 			>
 				<Button className="hero-cta min-h-11 rounded-[1rem] px-8">
-					Let's Talk
+					View experience
 				</Button>
 			</motion.div>
-		</Link>
+		</AppLink>
 	);
 }

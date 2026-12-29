@@ -20,7 +20,6 @@ const DOC_LINKS: Record<string, string> = {
 	TypeScript: 'https://www.typescriptlang.org/docs/',
 	HTML5: 'https://developer.mozilla.org/en-US/docs/Web/HTML',
 	CSS3: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
-	Java: 'https://docs.oracle.com/en/java/',
 	Golang: 'https://go.dev/doc/',
 	'C#': 'https://learn.microsoft.com/en-us/dotnet/csharp/',
 	// Frameworks
@@ -40,7 +39,6 @@ const TechStack = () => {
 		'TypeScript',
 		'HTML5',
 		'CSS3',
-		'Java',
 		'Golang',
 		'C#',
 	];

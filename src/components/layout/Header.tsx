@@ -1,4 +1,5 @@
 import { useTheme } from '../../util/theme';
+import AppLink from '../shared/AppLink';
 import { Wordmark } from './Wordmark';
 
 const Header = () => {
@@ -8,7 +9,9 @@ const Header = () => {
 	return (
 		<header className="site-header flex items-center justify-between gap-4 px-5 py-5 sm:px-8">
 			<p className="site-wordmark-wrap">
-				<Wordmark />
+				<AppLink href="/" className="site-wordmark-home">
+					<Wordmark />
+				</AppLink>
 			</p>
 
 			<button

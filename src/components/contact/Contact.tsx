@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { FaCalendarAlt, FaGithub, FaTwitter } from 'react-icons/fa';
-import { SiGmail } from 'react-icons/si';
 import { useSectionReveal } from '../../hooks/useSectionReveal';
 import GhanaTimeZone from './GhanaTimeZone';
 
@@ -20,16 +19,9 @@ const links = [
 		accent: 'from-zinc-300/25 to-zinc-600/10',
 	},
 	{
-		href: 'mailto:jdomeh77@gmail.com',
-		label: 'Email',
-		hint: 'Direct line',
-		icon: SiGmail,
-		accent: 'from-red-400/25 to-amber-500/10',
-	},
-	{
 		href: 'https://calendly.com/jdomeh77',
-		label: 'Book a call',
-		hint: 'Calendly',
+		label: "Let's Talk",
+		hint: 'Book a call',
 		icon: FaCalendarAlt,
 		accent: 'from-yellow-300/30 to-amber-600/10',
 	},
@@ -48,7 +40,7 @@ const Contact = () => {
 			<div className='relative z-10 mx-auto max-w-5xl'>
 				<div className='text-center'>
 					<p className='contact-kicker text-xs font-semibold uppercase tracking-[0.35em] text-accent-soft/90'>
-						Connect
+						Let&apos;s Talk
 					</p>
 					<h2 className='contact-headline mt-3 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl md:tracking-tighter'>
 						<span className='contact-headline-shimmer'>Let&apos;s build</span>
