@@ -9,18 +9,18 @@ export const ABOUT_PROOF = [
 		stat: '5,000+',
 		label: 'staff',
 		detail:
-			'Built and maintain an ASP.NET Core, Postgres, and React ticketing platform for a major telecom enterprise via Adaptive Computer Solutions, including Entra ID integration.',
+			'Staff on the enterprise ticketing platform he designed and maintains.',
+	},
+	{
+		stat: '10,000+',
+		label: 'tickets',
+		detail:
+			'Tickets per month through multi-level approvals, RBAC and SLA breach alerts.',
 	},
 	{
 		stat: '1,000+',
-		label: 'downloads',
-		detail: 'Shipped a production React Native mobile app end to end.',
-	},
-	{
-		stat: '3.5+',
-		label: 'years',
-		detail:
-			'Full-stack web, mobile, and real-time (SSE) products, based in Accra.',
+		label: 'agents',
+		detail: 'Agents using the Frontline Assistance app he built.',
 	},
 ] as const;
 
@@ -62,6 +62,6 @@ export const ACS_CASE = {
 	},
 	impact: {
 		label: 'Impact',
-		body: 'Serves 5,000+ staff at a major telecom enterprise.',
+		body: '5,000+ staff on the enterprise ticketing platform he designed and maintains at a major telecom enterprise.',
 	},
 } as const;

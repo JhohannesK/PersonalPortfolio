@@ -6,6 +6,7 @@ import {
 	ABOUT_WORKFLOW,
 	ACS_CASE,
 } from '../../data/content/aboutStatement';
+import AppLink from '../shared/AppLink';
 import CountUp from '../motion/CountUp';
 import KineticWords from '../motion/KineticWords';
 import { springSnappy, springSoft } from '../motion/springs';
@@ -157,6 +158,17 @@ export default function AboutScrollReveal({ ready }: AboutScrollRevealProps) {
 					</div>
 				</TiltCard>
 			</motion.article>
+
+			<motion.p
+				className="about-experience-link-wrap"
+				initial={reduce ? false : { opacity: 0, y: 10 }}
+				animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+				transition={{ ...springSoft, delay: 0.28 }}
+			>
+				<AppLink href="/experience" className="about-experience-link">
+					View full experience & certifications
+				</AppLink>
+			</motion.p>
 
 			<motion.p
 				className="about-availability"

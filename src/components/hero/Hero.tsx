@@ -137,7 +137,17 @@ const Hero = () => {
 					animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
 					transition={{ ...springSoft, delay: 0.48 }}
 				>
-					Passionately Curious Software Engineer
+					Full-stack software engineer in Accra. ASP.NET Core, React, React
+					Native, Postgres.
+				</motion.p>
+				<motion.p
+					className="hero-proof"
+					initial={reduce ? false : { opacity: 0, y: 16 }}
+					animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+					transition={{ ...springSoft, delay: 0.54 }}
+				>
+					Building enterprise ticketing used by 5,000+ staff at a major
+					telecom enterprise.
 				</motion.p>
 				<motion.div
 					className="hero-cta-row flex items-center justify-center pt-5"
