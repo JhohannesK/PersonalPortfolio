@@ -626,6 +626,10 @@ html.dark .nav-hit[aria-current='page'] {
 	color: var(--hero-tagline);
 }
 
+html.light .hero-greeting {
+	color: #111827;
+}
+
 .hero-greeting-sizer {
 	display: block;
 	white-space: nowrap;
@@ -645,11 +649,9 @@ html.dark .nav-hit[aria-current='page'] {
 	text-align: center;
 	white-space: nowrap;
 	opacity: 0;
-	transform: translateY(0.28em);
+	transform: none;
 	filter: none;
-	transition:
-		opacity 220ms ease-out,
-		transform 220ms ease-out;
+	transition: opacity 150ms ease-out;
 }
 
 .hero-greeting-line[data-state='active'] {
@@ -696,7 +698,10 @@ html.dark .nav-hit[aria-current='page'] {
 }
 
 @media (min-width: 768px) {
-	.hero-tagline,
+	.hero-tagline {
+		max-width: calc(62ch + 40px);
+	}
+
 	.hero-proof {
 		max-width: 62ch;
 	}
@@ -2859,6 +2864,10 @@ html.light .project-seg-button[aria-pressed='true']:hover {
 		transform: none !important;
 	}
 
+	.hero-greeting-line[data-state='idle'] {
+		opacity: 0 !important;
+	}
+
 	.hero-portrait,
 	.hero-portrait-card,
 	.hero-portrait-back,
@@ -3344,8 +3353,14 @@ html.light .project-seg-button[aria-pressed='true']:hover {
 
 .experience-role-bullets {
 	margin: 0.8rem 0 0;
-	padding-left: 1.1rem;
+	padding-left: 1.15em;
+	list-style: disc;
+	list-style-position: outside;
 	color: var(--fg-secondary);
+}
+
+.experience-role-bullets li {
+	padding-left: 0.15em;
 }
 
 .experience-role-bullets li + li {

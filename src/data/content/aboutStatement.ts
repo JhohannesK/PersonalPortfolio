@@ -9,7 +9,7 @@ export const ABOUT_PROOF = [
 		stat: '5,000+',
 		label: 'staff',
 		detail:
-			'Staff on the enterprise ticketing platform he designed and maintains.',
+			'Staff on the enterprise ticketing platform I designed and maintain.',
 	},
 	{
 		stat: '10,000+',
@@ -20,7 +20,7 @@ export const ABOUT_PROOF = [
 	{
 		stat: '1,000+',
 		label: 'agents',
-		detail: 'Agents using the Frontline Assistance app he built.',
+		detail: 'Agents using the Frontline Assistance app I built.',
 	},
 ] as const;
 
@@ -62,6 +62,6 @@ export const ACS_CASE = {
 	},
 	impact: {
 		label: 'Impact',
-		body: '5,000+ staff on the enterprise ticketing platform he designed and maintains at a major telecom enterprise.',
+		body: '5,000+ staff on the enterprise ticketing platform I designed and maintain at a major telecom enterprise.',
 	},
 } as const;

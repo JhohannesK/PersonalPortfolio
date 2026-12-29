@@ -9,7 +9,7 @@ export const HOME_FIGURES: ProofFigure[] = [
 		value: '5,000+',
 		unit: 'staff',
 		detail:
-			'Staff on the enterprise ticketing platform he designed and maintains.',
+			'Staff on the enterprise ticketing platform I designed and maintain.',
 	},
 	{
 		value: '10,000+',
@@ -20,7 +20,7 @@ export const HOME_FIGURES: ProofFigure[] = [
 	{
 		value: '1,000+',
 		unit: 'agents',
-		detail: 'Agents using the Frontline Assistance app he built.',
+		detail: 'Agents using the Frontline Assistance app I built.',
 	},
 ];
 
@@ -39,6 +39,6 @@ export const EXPERIENCE_FIGURES: ProofFigure[] = [
 	{
 		value: '80%',
 		unit: 'cost reduction',
-		detail: 'After he led the cloud migration of 5 core apps.',
+		detail: 'After I led the cloud migration of 5 core apps.',
 	},
 ];

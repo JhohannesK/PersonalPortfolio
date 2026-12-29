@@ -19,11 +19,20 @@ export default function ExperiencePage() {
 				<h1 className="inner-page-title">Work history & credentials</h1>
 			</header>
 
+			<section
+				className="inner-page-section"
+				aria-labelledby="highlights-heading"
+			>
+				<h2 id="highlights-heading" className="inner-page-section-title">
+					Highlights
+				</h2>
+				<ProofFigures figures={EXPERIENCE_FIGURES} className="proof-figures--page" />
+			</section>
+
 			<section className="inner-page-section" aria-labelledby="work-heading">
 				<h2 id="work-heading" className="inner-page-section-title">
 					Work
 				</h2>
-				<ProofFigures figures={EXPERIENCE_FIGURES} className="proof-figures--page" />
 				<ol className="experience-timeline">
 					{EXPERIENCE_ROLES.map((role) => (
 						<li key={`${role.company}-${role.dates}`} className="experience-role">

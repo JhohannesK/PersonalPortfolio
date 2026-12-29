@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type TransitionEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { usePageIntroEntered } from '../layout/PageIntro';
 import KineticWords from '../motion/KineticWords';
@@ -35,6 +35,8 @@ const Hero = () => {
 	const ready = Boolean(introEntered || reduce);
 
 	const [greetingIndex, setGreetingIndex] = useState(0);
+	const [greetingVisible, setGreetingVisible] = useState(true);
+	const pendingGreetingSwap = useRef(false);
 	const [greetingMotion, setGreetingMotion] = useState(
 		() =>
 			typeof window === 'undefined' ||
@@ -51,23 +53,45 @@ const Hero = () => {
 
 	useEffect(() => {
 		if (!greetingMotion || !introEntered) {
+			pendingGreetingSwap.current = false;
 			setGreetingIndex(0);
+			setGreetingVisible(true);
 			return;
 		}
 
 		let interval: number | undefined;
+		let fadeTimer: number | undefined;
 
 		const stop = () => {
 			if (interval !== undefined) {
 				window.clearInterval(interval);
 				interval = undefined;
 			}
+			if (fadeTimer !== undefined) {
+				window.clearTimeout(fadeTimer);
+				fadeTimer = undefined;
+			}
+		};
+
+		const finishSwap = () => {
+			if (!pendingGreetingSwap.current) {
+				return;
+			}
+			pendingGreetingSwap.current = false;
+			if (fadeTimer !== undefined) {
+				window.clearTimeout(fadeTimer);
+				fadeTimer = undefined;
+			}
+			setGreetingIndex((index) => (index + 1) % greetings.length);
+			setGreetingVisible(true);
 		};
 
 		const start = () => {
 			stop();
 			interval = window.setInterval(() => {
-				setGreetingIndex((index) => (index + 1) % greetings.length);
+				pendingGreetingSwap.current = true;
+				setGreetingVisible(false);
+				fadeTimer = window.setTimeout(finishSwap, 220);
 			}, GREETING_INTERVAL_MS);
 		};
 
@@ -85,10 +109,25 @@ const Hero = () => {
 		document.addEventListener('visibilitychange', handleVisibility);
 
 		return () => {
+			pendingGreetingSwap.current = false;
 			stop();
 			document.removeEventListener('visibilitychange', handleVisibility);
 		};
 	}, [greetingMotion, introEntered]);
+
+	const handleGreetingTransitionEnd = (
+		event: TransitionEvent<HTMLSpanElement>,
+	) => {
+		if (event.propertyName !== 'opacity' || greetingVisible) {
+			return;
+		}
+		if (!pendingGreetingSwap.current) {
+			return;
+		}
+		pendingGreetingSwap.current = false;
+		setGreetingIndex((index) => (index + 1) % greetings.length);
+		setGreetingVisible(true);
+	};
 
 	return (
 		<div
@@ -110,16 +149,24 @@ const Hero = () => {
 						Hello 👋, I'm
 					</span>
 					<span className="hero-greeting-stack" aria-hidden="true">
-						{greetings.map((greeting, index) => (
+						{greetingMotion ? (
 							<span
-								key={greeting.lang}
-								lang={greeting.lang}
-								data-state={index === greetingIndex ? 'active' : 'idle'}
+								lang={greetings[greetingIndex].lang}
+								data-state={greetingVisible ? 'active' : 'idle'}
+								className="hero-greeting-line"
+								onTransitionEnd={handleGreetingTransitionEnd}
+							>
+								{greetings[greetingIndex].word} 👋, I'm
+							</span>
+						) : (
+							<span
+								lang="en"
+								data-state="active"
 								className="hero-greeting-line"
 							>
-								{greeting.word} 👋, I'm
+								Hello 👋, I'm
 							</span>
-						))}
+						)}
 					</span>
 				</motion.p>
 				<h1>
